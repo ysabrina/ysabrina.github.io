@@ -1,6 +1,5 @@
 const revealTargets = document.querySelectorAll(
-  "section:not(.intro) h2, section:not(.intro) > p, .sabpic, .who-text, .project"
-);
+"main :is(h1, h2, h3, p, img), footer p");
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

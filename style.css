@@ -87,7 +87,7 @@ footer p {
   scroll-behavior: smooth;
 }
 
-.who {
+.who{
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
@@ -134,7 +134,6 @@ body {
   background:rgb(255 255 255 / 0.75);
   margin: 4rem calc(50% - 50vw) 0; /*these keep the margin all the way to the edge of the screen*/
   padding: 4rem calc(50vw - 50%) 2rem;
-  
 }
 
 /* gradient */
@@ -143,7 +142,6 @@ body {
   background-size: 400% 400%;
   background-attachment: fixed;   /* the parallax part */
   animation: gradient 15s ease infinite;
-  
 }
 
 @keyframes gradient {
@@ -180,6 +178,22 @@ body {
 .reveal.visible {
   opacity: 1;
   transform: none;
+}
+
+#projects {
+  animation: slide-up linear both;
+  animation-timeline: view();
+  animation-range: entry 0px entry 600px;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(200px); }
+  to   { transform: none; }
 }
 
 /*pause button stuff*/
@@ -272,7 +286,7 @@ nav ul a:hover::before, nav ul a:focus::before {
   min-height: calc(100svh - 4rem);
 }
 
-.contact main {
+.contact main{
   width: min(100%, 40rem);
   margin: auto;
 }
@@ -309,7 +323,7 @@ textarea {
   background: var(--color-primary);
   border-radius: .5rem;
   border:0;
-  color:white;
+  color: var(--color-text-alt);
   font-size:1.5rem;
   padding-top:10px;
   padding-bottom:10px;
