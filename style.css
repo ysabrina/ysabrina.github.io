@@ -34,7 +34,7 @@ html {
 }
 
 /* INTRO AND HEADINGS N STUFF*/
-.intro {
+#homepage {
   min-height: calc(100vh - 7rem);   /* 7rem ≈ nav + body margin; tweak to taste */
   min-height: calc(100svh - 7rem);
   display: flex;
@@ -42,14 +42,13 @@ html {
   justify-content: center;
 }
 
-#short_intro {
+.short_intro {
   margin: 0;
   text-align: center;
   font-size: 2rem;
 }
 
 h1 {
-  font-size: 5rem;
   text-align: center;
   font-family: var(--font-family);
   margin: 0 0 1.5rem 0;
@@ -83,11 +82,13 @@ footer p {
 }
 
 /* MAIN BODY STUFF */
-* {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
-.who{
+.who {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
@@ -95,10 +96,21 @@ footer p {
 }
 
 body {
+  /* making the body one page tall so that the footer sticks to the bottom*/
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 4rem);    /* fallback */
+  min-height: calc(100svh - 4rem);   /* screen height minus your top + bottom body margins */
+
   margin: 2rem;
   font-family: var(--font-family);
   line-height: 1.5;
   font-size: 1.5rem;
+}
+
+/* this makes the main section fill up the rest of the page so the footer sticks to the bottom! */
+main {
+  flex: 1;
 }
 
 .project img {
@@ -108,7 +120,7 @@ body {
 
 .project h3 {
   margin-top: 0.5rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
   line-height: 1.25;
 }
 
@@ -122,18 +134,65 @@ body {
   display: block;
   margin-left: auto;
   margin-right: auto;
-  width: 22rem;
-  height: 22rem;
+  width: min(70vw, 22rem);
+  height: auto;
+  aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
 }
 
-/*SEE MY WORK SECTION WITHIN BODY*/
+
+/* PROJECT PAGE STUFF*/
+
+#project-title {
+  min-height: calc(100vh - 15rem);   /* 7rem ≈ nav + body margin; tweak to taste */
+  min-height: calc(100svh - 15rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.widepic {
+  max-width: 75%; /* for now ... idk */
+  height: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#project-title h1 {
+  text-align: left;
+  font-size: 6rem;
+}
+
+#project-title p {
+  text-align: left;
+  font-size: 2rem;
+}
+
+.overview-info {
+  display: grid;
+  grid-template-columns: minmax (0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.overview-info h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.overview-info p {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+/*background for body section*/
 
 #projects {
   background:rgb(255 255 255 / 0.75);
-  margin: 4rem calc(50% - 50vw) 0; /*these keep the margin all the way to the edge of the screen*/
-  padding: 4rem calc(50vw - 50%) 2rem;
+  margin: 4rem calc(50% - 50vw) 3rem; /*these keep the margin all the way to the edge of the screen*/
+  padding: 5rem calc(50vw - 50%) 5rem;
 }
 
 /* gradient */
@@ -169,31 +228,44 @@ body {
 
 /*stuff reveals as you scroll*/
 
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+
+    /* text and images: fade in on the way down, fade out on the way up */
+    main :is(h1, h2, h3, p, img) {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 30vh;
+    }
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* white section slide up */
+    #projects {
+      animation: slide-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80vh;
+    }
+
+    @keyframes slide-up {
+      from { transform: translateY(200px); }
+      to   { transform: none; }
+    }
+  }
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: none;
-}
+/* fallback for browsers without scroll-driven animations such as older firefox - uses the js file*/
+@supports not (animation-timeline: view()) {
+  .reveal {
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
 
-#projects {
-  animation: slide-up linear both;
-  animation-timeline: view();
-  animation-range: entry 0px entry 600px;
-}
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: none; }
-}
-
-@keyframes slide-up {
-  from { transform: translateY(200px); }
-  to   { transform: none; }
+  .reveal.visible {
+    opacity: 1;
+  }
 }
 
 /*pause button stuff*/
@@ -261,8 +333,8 @@ nav ul a::before {
 }
 nav ul a:hover::before, nav ul a:focus::before {
   opacity: 1;
-
 }
+
 
 /* SKIP TO MAIN STUFF */
 .skip a{
@@ -286,7 +358,7 @@ nav ul a:hover::before, nav ul a:focus::before {
   min-height: calc(100svh - 4rem);
 }
 
-.contact main{
+.contact main {
   width: min(100%, 40rem);
   margin: auto;
 }
@@ -346,6 +418,7 @@ textarea {
  /* desktop view!!!!!!! YAAAAY */
  {
 
+  
   /* headings */
   h1 {
     font-size: var(--font-size-h1);
@@ -353,7 +426,7 @@ textarea {
   }
   h1 strong {
   font-size: 8rem;
-}
+  }
 
   /* MAIN BODY STUFF */
   body {
@@ -366,7 +439,10 @@ textarea {
   }
   .sabpic {
     margin: 0;   /* removes the auto-centering so it sits flush left */
+    width: clamp(20rem, 24vw, 30rem);   /* scales with the screen, between 20rem and 30rem */
+    margin: 0;
   }
+
 
    /* nav bar */
     nav ul a {
@@ -375,12 +451,19 @@ textarea {
 
   /*work section*/
   #projects {
-  margin-top: 8rem;
+  margin-top: 4rem;
   }
-
   .work {
-  margin: 6rem 10rem 2rem;
-  padding: 4rem 6rem 0.5rem;
+  margin: 9vw 15.5vw 3vw;
   }
 
-}
+  /*project pages*/
+  .overview-info {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 3vw;
+  }
+  .project-intro, .challenges, .goals {
+  margin: 3vw 15.5vw 9vw;
+  }
+
+ }

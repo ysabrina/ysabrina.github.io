@@ -1,9 +1,11 @@
 const revealTargets = document.querySelectorAll(
-"main :is(h1, h2, h3, p, img), footer p");
+  "main :is(h1, h2, h3, p, img)"
+);
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const supportsScrollAnimations = CSS.supports("animation-timeline: view()");
 
-if (!prefersReducedMotion && "IntersectionObserver" in window) {
+if (!prefersReducedMotion && !supportsScrollAnimations && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {

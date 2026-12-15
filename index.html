@@ -1,33 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
-    <meta name="description" content="The home page for Sabrina Yu's Web Portfolio."/>
-    <link rel="stylesheet" href="css/html5reset.css"/>
-    <link rel="stylesheet" href="css/style.css"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <meta name="description" content="The home page for Sabrina Yu's Web Portfolio."/>
+  <link rel="stylesheet" href="css/html5reset.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
 </head>
 <body>
 
-    <div class="skip"><a href="#main">Skip to Main Content</a></div>
-    <header>
-      <nav>
-        <ul>
-          <li><a href = "index.html">Home</a></li>
-          <li><a href = "about.html">About</a></li>
-          <li><a href = "contact.html">Contact</a></li>
-          <!-- <li><a href = "resume.html">Resume</a></li> -->
-          <!-- <li><a href = "more.html">More Projects</a></li> -->
-           <!-- NOTE TO SELF: ADD THESE IN LATER PLEAKKKK -->
-        </ul>
-      </nav>
-    </header>
+  <div class="skip"><a href="#main">Skip to Main Content</a></div>
+  <header>
+    <nav>
+      <ul>
+        <li><a href = "index.html">Home</a></li>
+        <li><a href = "about.html">About</a></li>
+        <li><a href = "contact.html">Contact</a></li>
+        <li><a href = "more.html">More Projects</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <main id="main">
-    <section class="intro">
+  <main id="main">
+    <section id="homepage">
       <h1><strong>Hi!</strong> I'm Sabrina :)</h1>
-      <p id="short_intro">
+      <p class="short_intro">
         UI/UX Designer & Researcher based in Michigan.
       </p>
       <button id="pauseButton">
@@ -39,10 +37,9 @@
       <h2>Who in the <strong>WORLD</strong> is Sabrina?</h2>
       <div class="who">
         <img class="sabpic" src="assets/sab grad pic hehe.jpg" alt="A picture of Sabrina in a cap and gown, sitting and smiling on a stone bench.">
-        
-        <div class="who-text">
+        <div>
           <p>
-          I'm a designer and artist who loves creative and exciting accessible interfaces, video games, and chickens. Ask me about what I'm working on! (and my chickens)
+          I'm a designer and artist who loves creative interfaces, video games, and chickens. Ask me about what I'm working on! (and my chickens)
           </p>
           <p>
             <a href="mailto:sabrinayu.uiux@gmail.com">sabrinayu.uiux@gmail.com</a>
@@ -58,62 +55,83 @@
     <h2>Wanna check out my work?</h2>
     <div class="work">
 
-        <div class="project">
-            <a href="Project1.html"><img src="assets/aa-logo.jpeg" alt="The logo, name, and tagline for Arbor Assays, an Ann Arbor-based biopharmaceutical company focused on providing quality assay kits to clients around the world. The logo is purple with two arrows pointed at each other with a yellow diamond at their intersection, and the typeface is the same purple."></a>
-            <h3>Arbor Assays UX Research and Design</h3>
-            <p>A year-long collaboration with Arbor Assays, an Ann Arbor-based biopharmaceutical company that ships assay kits to researchers around the world. Our team of 4 UX researchers collected valuable data to make purchasing assay kits from their website easier and more accessible.</p>
-        </div>
+      <div class="project">
+          <a href="Project1.html"><img src="assets/aa-logo.jpeg" alt="The logo, name, and tagline for Arbor Assays, an Ann Arbor-based biopharmaceutical company focused on providing quality assay kits to clients around the world. The logo is purple with two arrows pointed at each other with a yellow diamond at their intersection, and the typeface is the same purple."></a>
+          <h3>Arbor Assays UX Research and Design</h3>
+          <p>A year-long collaboration with Arbor Assays, an Ann Arbor-based biopharmaceutical company that ships assay test kits to researchers around the world. Our team of four UX researchers collected valuable user data to pitch suggestions to make purchasing assay kits directly from their website more accessible.</p>
+      </div>
 
-        <div class="project">
-            <a href="Project7.html"><img src="assets/the commons cover pic.png" alt="askjlsdf"></a>
-            <h3>The Commons: App Design and Pitch</h3>
-            <p>kjgadl</p>
-        </div>
+      <div class="project">
+          <a href="Project2.html"><img src="assets/the commons cover pic.png" alt="askjlsdf"></a>
+          <h3>The Commons: App Design and Pitch</h3>
+          <p>A Master's thesis group project built on conducting background research, user testing, wireframing, and ultimately pitching a prototype app designed for tenants to connect with other residents. This app focuses on creating a safe community for tenants and future residents to discuss issues of housing and rent, and learn more about their rights as renters.</p>
+      </div>
 
-        <div class="project">
-            <a href="Project2.html"><img src="assets/kaza-quest.jpg" alt="A screenshot from our redesign of Kazamatsuri Quest featuring a pixel art style of a platform game with a purple and pink color scheme."></a>
-            <h3>Kazamatsuri Quest Game Pitch</h3>
-            <p>A collaborative project with a student from EECS 494 where our team helped improve their game called Kazamatsuri Quest. In studying and applying Games UX practices, we improved the UX, storyline, and level design to make a more complete and engaging game.</p>
-        </div>
+      <div class="project">
+          <a href="Project3.html"><img src="assets/kaza-quest.jpg" alt="A screenshot from our redesign of Kazamatsuri Quest featuring a pixel art style of a platform game with a purple and pink color scheme."></a>
+          <h3>Kazamatsuri Quest Game Pitch</h3>
+          <p>A collaborative project with a student from EECS 494, a game development class, where our team helped improve their game called Kazamatsuri Quest. In studying and applying Game UX practices, we improved the UX, storyline, and level design to make a more complete and engaging game.</p>
+      </div>
 
-        <div class="project">
-            <a href="Project3.html"><img src="assets/greenthumb home.png" alt="A screenshot from the home page of GreenThumb, an app prototype we designed. The color scheme is white and light green and shows images of different local events."></a>
-            <h3>GreenThumb App Design and Pitch</h3>
-            <p>A semester-long team project where we developed an app design and made a clickable prototype centered in sustainability initiatives in Ann Arbor. To improve the app's UI, we conducted usability tests and user research, iterating the prototype based on improved accessibility and user feedback.</p>
-        </div>
+      <div class="project">
+          <a href="Project4.html"><img src="assets/greenthumb home.png" alt="A screenshot from the home page of GreenThumb, an app prototype we designed. The color scheme is white and light green and shows images of different local events."></a>
+          <h3>GreenThumb App Design and Pitch</h3>
+          <p>A semester-long team project where we developed an app design and made a clickable prototype centered in sustainability initiatives in Ann Arbor. To improve the app's UI, we conducted usability tests and user research, iterating the prototype based on improved accessibility and user feedback.</p>
+      </div>
 
-        <div class="project">
-            <a href="Project4.html"><img src="assets/si 422 case study final.png" alt="The title page for a case study on algorithms on social media for content creators and artists. The slide deck uses a UMich branded theme."></a>
-            <h3>Algorithms and Original Content on Social Media Case Study</h3>
-            <p>A solo investigation into the effects of changing algorithms on popular social media platforms such as Instagram and Twitter on small creators. Insights was collected through conducting user interviews on small artists and content creators on how they gained interactions.</p>
-        </div>
+<!-- (might need to remove this one.... rip) 
+      <div class="project">
+          <a href="Project5.html"><img src="assets/si 422 case study final.png" alt="The title page for a case study on algorithms on social media for content creators and artists. The slide deck uses a UMich branded theme."></a>
+          <h3>Algorithms and Original Content on Social Media Case Study</h3>
+          <p>A solo investigation into the effects of changing algorithms on popular social media platforms such as Instagram and Twitter on small creators. Insights was collected through conducting user interviews on small artists and content creators on how they gained interactions.</p>
+      </div>
+-->
 
-        <div class="project">
-            <a href="Project5.html"><img src="assets/glansis page.png" alt="The home page for a redesigned website for GLANSIS, featuring a photo of Lake Superior."></a>
-            <h3>NOAA GLANSIS Website Redesign</h3>
-            <p>A solo iterative project on redesigning the NOAA GLANSIS website, focusing heavily on improving accessibility and aesthetics for a variety of users. A big part of this design was improving the filter system for identifying specific species that are invasive to the Great Lakes watershed.</p>
-        </div>
+      <div class="project">
+          <a href="Project5.html"><img src="assets/glansis page.png" alt="The home page for a redesigned website for GLANSIS, featuring a photo of Lake Superior."></a>
+          <h3>NOAA GLANSIS Website Redesign</h3>
+          <p>A solo iterative project on redesigning the NOAA GLANSIS website, focusing heavily on improving accessibility and aesthetics for a variety of users. A big part of this design was improving the filter system for identifying specific species that are invasive to the Great Lakes watershed.</p>
+      </div>
 
-        <div class="project">
-            <a href="Project6.html"><img src="assets/Genshin Impact SI 311 UX Presentation.png" alt="The title page for a case study on the game Genshin Impact. The background is a picture of the loading screen of the game."></a>
-            <h3>Genshin Impact Redesign Case Study</h3>
-            <p>A group case study on the popular game Genshin Impact on what to improve in the game to increase user retention. By conducting a wide variety of surveys across the web, we gathered data on particular features that users wished was improved.</p>
-        </div>
+      <div class="project">
+          <a href="Project6.html"><img src="assets/Genshin Impact SI 311 UX Presentation.png" alt="The title page for a case study on the game Genshin Impact. The background is a picture of the loading screen of the game."></a>
+          <h3>Genshin Impact Redesign Case Study</h3>
+          <p>A group case study on the popular game Genshin Impact on what to improve in the game to increase user retention. By conducting a wide variety of surveys across the web, we gathered data on particular features that users wished was improved.</p>
+      </div>
 
-        <div class="project">
-            <a href="Project8.html"><img src="assets/Genshin Impact SI 311 UX Presentation.png" alt="askjlsdf"></a>
-            <h3>kajdfsf</h3>
-            <p>kjgadl</p>
-        </div>
+      <div class="project">
+          <a href="Project7.html"><img src="assets/Genshin Impact SI 311 UX Presentation.png" alt="askjlsdf"></a>
+          <h3>Virtual Reality Sustainable City Experience</h3>
+          <p>kjgadl</p>
+      </div>
 
-        <div class="project">
-            <a href="Project9.html"><img src="assets/Genshin Impact SI 311 UX Presentation.png" alt="askjlsdf"></a>
-            <h3>kajdfsf</h3>
-            <p>kjgadl</p>
-        </div>
+      <div class="project">
+          <a href="Project8.html"><img src="assets/Genshin Impact SI 311 UX Presentation.png" alt="askjlsdf"></a>
+          <h3>Melon Gobbler: A VR Chicken Game</h3>
+          <p>kjgadl</p>
+      </div>
+
+      <div class="project">
+          <a href="Project9.html"><img src="assets/Genshin Impact SI 311 UX Presentation.png" alt="askjlsdf"></a>
+          <h3>Immersive Music Production</h3>
+          <p>kjgadl</p>
+      </div>
+
+      <div class="project">
+          <a href="Project10.html"><img src="assets/Genshin Impact SI 311 UX Presentation.png" alt="askjlsdf"></a>
+          <h3>Virutal Interface for Musical Expressions</h3>
+          <p>kjgadl</p>
+      </div>
+
+      <div class="project">
+          <a href="Project10.html"><img src="assets/Genshin Impact SI 311 UX Presentation.png" alt="askjlsdf"></a>
+          <h3>Forb & Finch Website Redesign</h3>
+          <p>kjgadl</p>
+      </div>
+
     </div>
-</section>
-</main>
+    </section>
+  </main>
 
 <footer>
   <p>© Copyrights <span id="year"></span> Sabrina Yu. All rights reserved.</p>
@@ -124,5 +142,6 @@
 
   <script src="js/button.js" defer></script>
   <script src="js/reveal.js" defer></script>
+
 </body>
 </html>
