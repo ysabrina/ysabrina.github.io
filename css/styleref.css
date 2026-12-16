@@ -1,4 +1,4 @@
-@charset "UTF-8";
+/* @charset "UTF-8";
 
 @font-face {
   font-family: "Montserrat", sans-serif;
@@ -18,7 +18,7 @@
   --color-anchor: #00274C;
   --font-family: "Montserrat", sans-serif;
   --font-weight-strong: 550;
-  /* root pixel size */
+  /* root pixel size
   
   --font-size-h1: 2.5rem;
   --font-size-h2: 2rem;
@@ -31,13 +31,13 @@
 /*
  * [Modified] Modern CSS Reset
  * @link https://github.com/hankchizljaw/modern-css-reset
-*/
+
 
 html {
   overflow-x: hidden;
 }
 
-/* Set core body defaults */
+/* Set core body defaults
 body {
   min-height: 100vh;
   font-size: 100%;
@@ -53,7 +53,7 @@ img {
   margin-right: auto;
 }
 
-/* Inherit fonts for inputs and buttons */
+/* Inherit fonts for inputs and buttons
 input,
 button,
 textarea,
@@ -212,7 +212,7 @@ footer a {
 
 
  @media screen and (min-width: 825px) 
- /* desktop view!!!!!!! YAAAAY */
+ /* desktop view!!!!!!! YAAAAY
  {
     section {
           display: grid;
@@ -244,3 +244,5 @@ footer a {
     }
 
  }
+
+ */
